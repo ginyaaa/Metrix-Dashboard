@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metrix - Product Performance</title>
+    <link rel="stylesheet" href="design.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="images/logo.svg" alt="Logo">
+            <span>Metrix</span>
+            <div class="sidebar-icon">
+                <img src="images/sidebar.svg" alt="Sidebar">
+            </div>
+        </div>
+        
+        <div class="account-selector">
+            <img src="images/acc.svg" alt="Account" class="account-icon">
+            <span>The Daily Grind - King St.</span>
+            <img src="images/arrow.svg" alt="Dropdown" class="dropdown-icon">
+        </div>
+        
+        <nav class="nav-menu">
+            <p class="menu-label">MENU</p>
+            <a href="index.html" class="nav-item">
+                <img src="images/dashboard.svg" alt="Dashboard">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item active">
+                <img src="images/product perfm.svg" alt="Product">
+                <span>Product Performance</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-actions">
+                <div class="last-updated">
+                    <img src="images/check.svg" alt="Check">
+                    <span>Last updated Tue Jan 27, 11:31pm</span>
+                </div>
+                <div class="divider"></div>
+                <img src="images/notif.svg" alt="Notifications" class="icon-btn" id="notifIcon">
+                <img src="images/share.svg" alt="Share" class="icon-btn" id="shareIcon">
+            </div>
+        </header>
+        
+        <!-- Notification Popup -->
+        <div class="notification-popup" id="notificationPopup">
+            <button class="close-btn" id="closeNotif">close</button>
+            <div class="notif-content">
+                <div class="notif-task">
+                    <span class="task-label">Task:</span> <span class="task-urgent">Urgent!</span>
+                </div>
+                <p class="notif-message">Order coffee beans and brown sugar today!</p>
+            </div>
+        </div>
+        
+        <!-- Share Popup -->
+        <div class="share-popup" id="sharePopup">
+            <button class="close-btn" id="closeShare">close</button>
+            <div class="share-content">
+                <h3 class="share-title">Share Dashboard</h3>
+                <p class="share-description">Copy this link to share the dashboard:</p>
+                <div class="share-link-container">
+                    <input type="text" class="share-link-input" value="https://metrix-dashboard.com/share/daily-grind-king-st" readonly id="shareLink">
+                    <button class="copy-btn" id="copyBtn">Copy</button>
+                </div>
+            </div>
+        </div>
+        
+        <h1>Product Performance</h1>
+
+        <!-- Main Content Layout -->
+        <div class="dashboard-layout">
+            <!-- Left Column - Charts -->
+            <div class="charts-column">
+                <!-- Daily Product Profit vs Revenue -->
+                <div class="chart-card chart-wide-product">
+                    <div class="product-chart-header">
+                        <h2>Daily Product Profit vs Revenue</h2>
+                        <div class="sort-dropdown-container">
+                            <div class="sort-dropdown" id="profitRevenueSort">
+                                <img src="images/sort by.svg" alt="Sort" class="sort-icon">
+                                <span id="profitRevenueSortText">Sort by Revenue</span>
+                                <img src="images/drop down.svg" alt="Dropdown" class="dropdown-arrow">
+                            </div>
+                            <div class="dropdown-menu" id="profitRevenueDropdown">
+                                <div class="dropdown-item" data-sort="revenue">Sort by Revenue (High to Low)</div>
+                                <div class="dropdown-item" data-sort="profitMargin">Sort by Profit Margin (High to Low)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-bar-chart">
+                        <canvas id="productProfitRevenueChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color legend-revenue-product"></div>
+                            <span>Revenue</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color legend-profit-product"></div>
+                            <span>Profit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Sales Chart -->
+                <div class="chart-card chart-wide-product">
+                    <div class="product-chart-header">
+                        <h2>Product Sales</h2>
+                        <div class="toggle-switch">
+                            <label>
+                                <span>Show percentage of sales</span>
+                                <input type="checkbox" id="percentageToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="sort-dropdown-container">
+                            <div class="sort-dropdown" id="productSalesSort">
+                                <img src="images/sort by.svg" alt="Sort" class="sort-icon">
+                                <span id="productSalesSortText">Sort by Most Popular</span>
+                                <img src="images/drop down.svg" alt="Dropdown" class="dropdown-arrow">
+                            </div>
+                            <div class="dropdown-menu" id="productSalesDropdown">
+                                <div class="dropdown-item" data-sort="mostPopular">Sort by Most Popular</div>
+                                <div class="dropdown-item" data-sort="leastPopular">Sort by Least Popular</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="horizontal-bar-chart">
+                        <canvas id="productSalesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Info Cards -->
+            <div class="info-cards-column">
+                <!-- Product Profit vs Revenue Summary -->
+                <div class="summary-card">
+                    <h2>Product Profit vs Revenue Summary</h2>
+                    
+                    <div class="summary-item summary-purple">
+                        <div class="summary-header">
+                            <div class="summary-label">Highest Profit Margin (%)</div>
+                            <span class="summary-percent">76.7%</span>
+                        </div>
+                        <div class="summary-footer">
+                            <div class="summary-value">Cold Brew</div>
+                            <span class="summary-profit">Profit: $113.90</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-item summary-light-purple">
+                        <div class="summary-header">
+                            <div class="summary-label">Highest Revenue</div>
+                            <span class="summary-percent">76.7%</span>
+                        </div>
+                        <div class="summary-footer">
+                            <div class="summary-value">Latte</div>
+                            <span class="summary-profit">Profit: $208.03</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Store Rating Card -->
+                <div class="store-rating-card">
+                    <h2>Store Rating</h2>
+                    <div class="rating-display">
+                        <span class="rating-value">4.5</span>
+                        <div class="rating-stars">
+                            <img src="images/store rating.svg" alt="Stars">
+                        </div>
+                    </div>
+                    
+                    <div class="reviews-section">
+                        <div class="reviews-header">
+                            <h3>Latest Reviews</h3>
+                            <a href="#" class="view-more">view more</a>
+                        </div>
+                        
+                        <div class="review-item">
+                            <div class="review-avatar">H</div>
+                            <div class="review-content">
+                                <div class="review-stars-small">
+                                    <img src="images/h rating.svg" alt="5 stars">
+                                </div>
+                                <p>Best latte I've ever had! The latte...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="review-item review-alt">
+                            <div class="review-avatar">J</div>
+                            <div class="review-content">
+                                <div class="review-stars-small">
+                                    <img src="images/j rating.svg" alt="3 stars">
+                                </div>
+                                <p>Could work on the atmosphere. It...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="review-item">
+                            <div class="review-avatar">M</div>
+                            <div class="review-content">
+                                <div class="review-stars-small">
+                                    <img src="images/m rating.svg" alt="4 stars">
+                                </div>
+                                <p>The barista's here are amazing! Lo...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Sale Summary Card -->
+                <div class="product-sale-summary-card">
+                    <h2>Product Sale Summary</h2>
+                    
+                    <div class="sale-summary-item sale-grey">
+                        <div class="sale-label">Total Sales</div>
+                        <div class="sale-value">290</div>
+                    </div>
+                    
+                    <div class="sale-summary-item sale-orange">
+                        <div class="sale-header">
+                            <div class="sale-label">Most Popular</div>
+                            <span class="sale-percent">17.9% of sales</span>
+                        </div>
+                        <div class="sale-footer">
+                            <div class="sale-value">Latte</div>
+                            <span class="sale-units">52 units</span>
+                        </div>
+                    </div>
+                    
+                    <div class="sale-summary-item sale-cyan">
+                        <div class="sale-header">
+                            <div class="sale-label">Least Popular</div>
+                            <span class="sale-percent">8.3% of sales</span>
+                        </div>
+                        <div class="sale-footer">
+                            <div class="sale-value">Sandwich</div>
+                            <span class="sale-units">24 units</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="data/product-data.js"></script>
+    <script>
+        // Toggle Sidebar
+        const sidebarIcon = document.querySelector('.sidebar-icon');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+        
+        sidebarIcon.addEventListener('click', function() {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+
+        // Notification Popup
+        const notifIcon = document.getElementById('notifIcon');
+        const notificationPopup = document.getElementById('notificationPopup');
+        const closeNotif = document.getElementById('closeNotif');
+
+        notifIcon.addEventListener('click', function() {
+            notificationPopup.classList.toggle('show');
+        });
+
+        closeNotif.addEventListener('click', function() {
+            notificationPopup.classList.remove('show');
+        });
+
+        // Share Popup
+        const shareIcon = document.getElementById('shareIcon');
+        const sharePopup = document.getElementById('sharePopup');
+        const closeShare = document.getElementById('closeShare');
+        const copyBtn = document.getElementById('copyBtn');
+        const shareLink = document.getElementById('shareLink');
+
+        shareIcon.addEventListener('click', function() {
+            sharePopup.classList.toggle('show');
+        });
+
+        closeShare.addEventListener('click', function() {
+            sharePopup.classList.remove('show');
+        });
+
+        copyBtn.addEventListener('click', function() {
+            shareLink.select();
+            document.execCommand('copy');
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function() {
+                copyBtn.textContent = 'Copy';
+            }, 2000);
+        });
+
+        // Store original data mapping for proper sorting
+        const originalData = {
+            products: [...productData.products],
+            revenue: [...productData.revenue],
+            profit: [...productData.profit],
+            profitMargin: [...productData.profitMargin]
+        };
+
+        // Custom tooltip positioner to place tooltip at top of revenue bar
+        Chart.Tooltip.positioners.topOfRevenue = function(elements, eventPosition) {
+            if (!elements.length) {
+                return false;
+            }
+            
+            const index = elements[0].index;
+            const chart = this.chart || this._chart;
+            const xScale = chart.scales.x;
+            const yScale = chart.scales.y;
+            const revenueValue = productData.revenue[index];
+            
+            return {
+                x: xScale.getPixelForValue(index),
+                y: yScale.getPixelForValue(revenueValue)
+            };
+        };
+
+        // Product Profit vs Revenue Chart (Overlayed Bars)
+        const ctx1 = document.getElementById('productProfitRevenueChart').getContext('2d');
+        const productProfitRevenueChart = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: productData.products,
+                datasets: [
+                    {
+                        label: 'Revenue',
+                        data: new Array(productData.products.length).fill(0),
+                        backgroundColor: '#C3C4FF',
+                        borderRadius: 5,
+                        borderSkipped: false,
+                        barThickness: 52,
+                        categoryPercentage: 1.0,
+                        barPercentage: 1.0
+                    },
+                    {
+                        label: 'Profit',
+                        data: new Array(productData.products.length).fill(0),
+                        backgroundColor: '#697FF7',
+                        borderRadius: 5,
+                        borderSkipped: false,
+                        barThickness: 33,
+                        categoryPercentage: 1.0,
+                        barPercentage: 1.0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: {
+                    duration: 0
+                },
+                datasets: {
+                    bar: {
+                        categoryPercentage: 0.8,
+                        barPercentage: 0.9
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: true,
+                        position: 'topOfRevenue',
+                        mode: 'index',
+                        intersect: false,
+                        yAlign: 'bottom',
+                        xAlign: 'center',
+                        backgroundColor: '#fff',
+                        titleColor: '#282424',
+                        bodyColor: '#282424',
+                        borderColor: '#e6e6e6',
+                        borderWidth: 2,
+                        padding: 16,
+                        bodySpacing: 8,
+                        titleSpacing: 4,
+                        titleMarginBottom: 12,
+                        displayColors: true,
+                        boxWidth: 12,
+                        boxHeight: 12,
+                        boxPadding: 6,
+                        callbacks: {
+                            title: function(context) {
+                                return context[0].label;
+                            },
+                            label: function(context) {
+                                const index = context.dataIndex;
+                                const revenue = productData.revenue[index];
+                                const profit = productData.profit[index];
+                                
+                                if (context.datasetIndex === 0) {
+                                    return ' Revenue: $' + revenue.toFixed(2);
+                                } else {
+                                    return ' Profit: $' + profit.toFixed(2);
+                                }
+                            },
+                            afterBody: function(context) {
+                                const index = context[0].dataIndex;
+                                const margin = productData.profitMargin[index];
+                                return '\n Profit Margin: ' + margin + '%';
+                            },
+                            labelColor: function(context) {
+                                if (context.datasetIndex === 0) {
+                                    return {
+                                        borderColor: '#C3C4FF',
+                                        backgroundColor: '#C3C4FF'
+                                    };
+                                } else {
+                                    return {
+                                        borderColor: '#697FF7',
+                                        backgroundColor: '#697FF7'
+                                    };
+                                }
+                            }
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                scales: {
+                    x: {
+                        stacked: false,
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#919191',
+                            font: {
+                                size: 16,
+                                family: 'Inter',
+                                weight: 500
+                            }
+                        }
+                    },
+                    y: {stacked: false,
+                        beginAtZero: true,
+                        max: 300,
+                        grid: {
+                            color: '#e6e6e6',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            stepSize: 30,
+                            color: '#919191',
+                            font: {
+                                size: 14,
+                                family: 'Inter',
+                                weight: 500
+                            }
+                        }
+                    }
+                },
+                layout: {
+                    padding: {
+                        left: 0,
+                        right: 0
+                    }
+                }
+            },
+            plugins: [{
+                id: 'overlayBars',
+                beforeDatasetsDraw(chart) {
+                    const ctx = chart.ctx;
+                    const xScale = chart.scales.x;
+                    const yScale = chart.scales.y;
+                    
+                    // Helper function to draw rounded rectangle
+                    function roundRect(ctx, x, y, width, height, radius) {
+                        ctx.beginPath();
+                        ctx.moveTo(x + radius, y);
+                        ctx.lineTo(x + width - radius, y);
+                        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+                        ctx.lineTo(x + width, y + height);
+                        ctx.lineTo(x, y + height);
+                        ctx.lineTo(x, y + radius);
+                        ctx.quadraticCurveTo(x, y, x + radius, y);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                    
+                    function strokeRoundRect(ctx, x, y, width, height, radius) {
+                        ctx.beginPath();
+                        ctx.moveTo(x + radius, y);
+                        ctx.lineTo(x + width - radius, y);
+                        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+                        ctx.lineTo(x + width, y + height);
+                        ctx.lineTo(x, y + height);
+                        ctx.lineTo(x, y + radius);
+                        ctx.quadraticCurveTo(x, y, x + radius, y);
+                        ctx.closePath();
+                        ctx.stroke();
+                    }
+                    
+                    // Get active elements (hovered)
+                    const activeElements = chart.getActiveElements();
+                    const hoveredIndex = activeElements.length > 0 ? activeElements[0].index : -1;
+                    
+                    chart.data.labels.forEach((label, index) => {
+                        const xPos = xScale.getPixelForValue(index);
+                        const revenueY = yScale.getPixelForValue(productData.revenue[index]);
+                        const revenueHeight = yScale.getPixelForValue(0) - revenueY;
+                        const profitY = yScale.getPixelForValue(productData.profit[index]);
+                        const profitHeight = yScale.getPixelForValue(0) - profitY;
+                        
+                        // Draw revenue bar (wider, lighter)
+                        ctx.fillStyle = '#C3C4FF';
+                        roundRect(ctx, xPos - 26, revenueY, 52, revenueHeight, 5);
+                        
+                        // Draw profit bar (narrower, darker) - centered on revenue bar
+                        ctx.fillStyle = '#697FF7';
+                        roundRect(ctx, xPos - 16.5, profitY, 33, profitHeight, 5);
+                        
+                        // Draw outline if hovered
+                        if (index === hoveredIndex) {
+                            ctx.strokeStyle = '#3c40e9';
+                            ctx.lineWidth = 2;
+                            strokeRoundRect(ctx, xPos - 26, revenueY, 52, revenueHeight, 5);
+                        }
+                    });
+                    
+                    return false; // Prevent default rendering
+                }
+            }]
+        });
+
+        // Add hover event listener to trigger redraw and show tooltip
+        const canvas1 = document.getElementById('productProfitRevenueChart');
+        canvas1.addEventListener('mousemove', function(e) {
+            productProfitRevenueChart.update('none');
+        });
+
+        // Function to animate chart bars in sequence
+        function animateChartBars(revenueData, profitData) {
+            // Reset productData to 0 (used by custom plugin)
+            productData.revenue = new Array(revenueData.length).fill(0);
+            productData.profit = new Array(profitData.length).fill(0);
+            productProfitRevenueChart.update('none');
+
+            // Animate each bar consecutively
+            revenueData.forEach((revenueValue, index) => {
+                const profitValue = profitData[index];
+                
+                // Create animation objects for this bar
+                const barAnimation = { revenue: 0, profit: 0 };
+                
+                anime({
+                    targets: barAnimation,
+                    revenue: revenueValue,
+                    profit: profitValue,
+                    duration: 400,
+                    delay: index * 80,
+                    easing: 'easeOutQuad',
+                    update: function() {
+                        productData.revenue[index] = barAnimation.revenue;
+                        productData.profit[index] = barAnimation.profit;
+                        productProfitRevenueChart.update('none');
+                    }
+                });
+            });
+        }
+
+        // Animate on page load
+        animateChartBars(originalData.revenue, originalData.profit);
+
+        // Product Sales Chart (Horizontal Bars)
+        const ctx2 = document.getElementById('productSalesChart').getContext('2d');
+        
+        // Store original sales data
+        const originalSalesData = {
+            products: [...productData.products],
+            unitsSold: [...productData.unitsSold],
+            salesColors: [...productData.salesColors]
+        };
+        
+        // Calculate total units and percentages
+        let showPercentages = true;
+        const totalUnits = originalSalesData.unitsSold.reduce((a, b) => a + b, 0);
+        
+        function getPercentages() {
+            return productData.unitsSold.map(units => ((units / totalUnits) * 100).toFixed(1));
+        }
+        
+        const productSalesChart = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: productData.products,
+                datasets: [{
+                    label: 'Units Sold',
+                    data: productData.unitsSold,
+                    backgroundColor: productData.salesColors,
+                    borderRadius: 6,
+                    barThickness: 28
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: false
+                    }
+                },
+                scales: {
+                    x: {
+                        display: false,
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#282424',
+                            font: {
+                                size: 14,
+                                family: 'Inter',
+                                weight: 500
+                            }
+                        }
+                    }
+                },
+                layout: {
+                    padding: {
+                        right: 120
+                    }
+                }
+            },
+            plugins: [{
+                id: 'customLabels',
+                afterDatasetsDraw: function(chart) {
+                    const ctx = chart.ctx;
+                    const percentages = getPercentages();
+                    chart.data.datasets.forEach((dataset, i) => {
+                        const meta = chart.getDatasetMeta(i);
+                        meta.data.forEach((bar, index) => {
+                            const units = productData.unitsSold[index];
+                            const percentage = percentages[index];
+                            const label = showPercentages ? `${units} sold (${percentage}%)` : `${units} sold`;
+                            
+                            ctx.fillStyle = '#797878';
+                            ctx.font = '14px Inter';
+                            ctx.textAlign = 'left';
+                            ctx.fillText(label, bar.x + 10, bar.y + 5);
+                        });
+                    });
+                }
+            }]
+        });
+
+        // Toggle percentage display
+        const percentageToggle = document.getElementById('percentageToggle');
+        percentageToggle.addEventListener('change', function() {
+            showPercentages = this.checked;
+            productSalesChart.update();
+        });
+
+        // Product Sales sort dropdown functionality
+        const productSalesSort = document.getElementById('productSalesSort');
+        const productSalesDropdown = document.getElementById('productSalesDropdown');
+        const productSalesSortText = document.getElementById('productSalesSortText');
+        let currentSalesSort = 'mostPopular';
+
+        // Toggle dropdown
+        productSalesSort.addEventListener('click', function(e) {
+            e.stopPropagation();
+            productSalesDropdown.classList.toggle('show');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!productSalesSort.contains(e.target) && !productSalesDropdown.contains(e.target)) {
+                productSalesDropdown.classList.remove('show');
+            }
+        });
+
+        // Handle dropdown item selection
+        document.querySelectorAll('#productSalesDropdown .dropdown-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const sortType = this.getAttribute('data-sort');
+                
+                if (sortType !== currentSalesSort) {
+                    currentSalesSort = sortType;
+                    
+                    // Update button text
+                    if (sortType === 'mostPopular') {
+                        productSalesSortText.textContent = 'Sort by Most Popular';
+                    } else {
+                        productSalesSortText.textContent = 'Sort by Least Popular';
+                    }
+                    
+                    // Sort the data
+                    sortProductSalesData(sortType);
+                    
+                    // Update active state
+                    document.querySelectorAll('#productSalesDropdown .dropdown-item').forEach(i => {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+                
+                // Close dropdown
+                productSalesDropdown.classList.remove('show');
+            });
+        });
+
+        // Function to sort product sales data
+        function sortProductSalesData(sortBy) {
+            // Create array of indices from original data
+            const indices = originalSalesData.products.map((_, i) => i);
+            
+            // Sort indices based on units sold
+            if (sortBy === 'mostPopular') {
+                indices.sort((a, b) => originalSalesData.unitsSold[b] - originalSalesData.unitsSold[a]);
+            } else if (sortBy === 'leastPopular') {
+                indices.sort((a, b) => originalSalesData.unitsSold[a] - originalSalesData.unitsSold[b]);
+            }
+            
+            // Reorder all arrays based on sorted indices
+            const sortedProducts = indices.map(i => originalSalesData.products[i]);
+            const sortedUnitsSold = indices.map(i => originalSalesData.unitsSold[i]);
+            const sortedColors = indices.map(i => originalSalesData.salesColors[i]);
+            
+            // Update chart data
+            productSalesChart.data.labels = sortedProducts;
+            productSalesChart.data.datasets[0].data = sortedUnitsSold;
+            productSalesChart.data.datasets[0].backgroundColor = sortedColors;
+            
+            // Update productData for the custom plugin
+            productData.products = sortedProducts;
+            productData.unitsSold = sortedUnitsSold;
+            productData.salesColors = sortedColors;
+            
+            // Update chart
+            productSalesChart.update();
+        }
+
+        // Set initial active state for product sales dropdown
+        document.querySelector('#productSalesDropdown .dropdown-item[data-sort="mostPopular"]').classList.add('active');
+
+        // Dropdown functionality for Product Profit vs Revenue chart
+        const profitRevenueSort = document.getElementById('profitRevenueSort');
+        const profitRevenueDropdown = document.getElementById('profitRevenueDropdown');
+        const profitRevenueSortText = document.getElementById('profitRevenueSortText');
+        let currentSort = 'revenue';
+
+        // Toggle dropdown
+        profitRevenueSort.addEventListener('click', function(e) {
+            e.stopPropagation();
+            profitRevenueDropdown.classList.toggle('show');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!profitRevenueSort.contains(e.target) && !profitRevenueDropdown.contains(e.target)) {
+                profitRevenueDropdown.classList.remove('show');
+            }
+        });
+
+        // Handle dropdown item selection
+        document.querySelectorAll('#profitRevenueDropdown .dropdown-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const sortType = this.getAttribute('data-sort');
+                
+                if (sortType !== currentSort) {
+                    currentSort = sortType;
+                    
+                    // Update button text
+                    if (sortType === 'revenue') {
+                        profitRevenueSortText.textContent = 'Sort by Revenue';
+                    } else {
+                        profitRevenueSortText.textContent = 'Sort by Profit Margin';
+                    }
+                    
+                    // Sort the data
+                    sortProductData(sortType);
+                    
+                    // Update active state
+                    document.querySelectorAll('#profitRevenueDropdown .dropdown-item').forEach(i => {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+                
+                // Close dropdown
+                profitRevenueDropdown.classList.remove('show');
+            });
+        });
+
+        // Function to sort product data and update chart
+        function sortProductData(sortBy) {
+            // Create array of indices from original data
+            const indices = originalData.products.map((_, i) => i);
+            
+            // Sort indices based on selected criterion
+            if (sortBy === 'revenue') {
+                indices.sort((a, b) => originalData.revenue[b] - originalData.revenue[a]);
+            } else if (sortBy === 'profitMargin') {
+                indices.sort((a, b) => originalData.profitMargin[b] - originalData.profitMargin[a]);
+            }
+            
+            // Reorder all arrays based on sorted indices
+            const sortedProducts = indices.map(i => originalData.products[i]);
+            const sortedRevenue = indices.map(i => originalData.revenue[i]);
+            const sortedProfit = indices.map(i => originalData.profit[i]);
+            const sortedProfitMargin = indices.map(i => originalData.profitMargin[i]);
+            
+            // Update chart labels
+            productProfitRevenueChart.data.labels = sortedProducts;
+            
+            // Update productData structure for the custom plugin
+            productData.products = sortedProducts;
+            productData.profitMargin = sortedProfitMargin;
+            
+            // Animate the sorted data
+            animateChartBars(sortedRevenue, sortedProfit);
+        }
+
+        // Set initial active state
+        document.querySelector('#profitRevenueDropdown .dropdown-item[data-sort="revenue"]').classList.add('active');
+    </script>
+</body>
+</html>

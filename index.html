@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metrix - Financial Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="images/logo.svg" alt="Logo">
+            <span>Metrix</span>
+            <div class="sidebar-icon">
+                <img src="images/sidebar.svg" alt="Sidebar">
+            </div>
+        </div>
+        
+        <div class="account-selector">
+            <img src="images/acc.svg" alt="Account" class="account-icon">
+            <span>The Daily Grind - King St.</span>
+            <img src="images/arrow.svg" alt="Dropdown" class="dropdown-icon">
+        </div>
+        
+        <nav class="nav-menu">
+            <p class="menu-label">MENU</p>
+            <a href="#" class="nav-item active">
+                <img src="images/dashboard.svg" alt="Dashboard">
+                <span>Dashboard</span>
+            </a>
+            <a href="product-performance.html" class="nav-item">
+                <img src="images/product perfm.svg" alt="Product">
+                <span>Product Performance</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-actions">
+                <div class="last-updated">
+                    <img src="images/check.svg" alt="Check">
+                    <span>Last updated Tue Jan 27, 11:31pm</span>
+                </div>
+                <div class="divider"></div>
+                <img src="images/notif.svg" alt="Notifications" class="icon-btn" id="notifIcon">
+                <img src="images/share.svg" alt="Share" class="icon-btn" id="shareIcon">
+            </div>
+        </header>
+        
+        <!-- Notification Popup -->
+        <div class="notification-popup" id="notificationPopup">
+            <button class="close-btn" id="closeNotif">close</button>
+            <div class="notif-content">
+                <div class="notif-task">
+                    <span class="task-label">Task:</span> <span class="task-urgent">Urgent!</span>
+                </div>
+                <p class="notif-message">Order coffee beans and brown sugar today!</p>
+            </div>
+        </div>
+        
+        <!-- Share Popup -->
+        <div class="share-popup" id="sharePopup">
+            <button class="close-btn" id="closeShare">close</button>
+            <div class="share-content">
+                <h3 class="share-title">Share Dashboard</h3>
+                <p class="share-description">Copy this link to share the dashboard:</p>
+                <div class="share-link-container">
+                    <input type="text" class="share-link-input" value="https://metrix-dashboard.com/share/daily-grind-king-st" readonly id="shareLink">
+                    <button class="copy-btn" id="copyBtn">Copy</button>
+                </div>
+            </div>
+        </div>
+        
+        <h1>Dashboard</h1>
+
+        <!-- Overview Cards -->
+        <section class="overview-cards">
+            <!-- Net Profit Card (Interactive with Grid) -->
+            <div class="card net-profit-card" id="netProfitCard">
+                <!-- Grid Area: header-left -->
+                <div class="grid-header-left">
+                    <img src="images/net profit icon.svg" alt="Net Profit" class="header-icon">
+                    <span class="header-label">Net Profit</span>
+                </div>
+                
+                <!-- Grid Area: header-right -->
+                <a href="#" class="grid-header-right" data-card="netProfitCard">view details</a>
+                
+                <!-- Grid Area: main-left -->
+                <div class="grid-main-left">
+                    <span class="main-value">$1,166.75</span>
+                </div>
+                
+                <!-- Grid Area: main-right -->
+                <div class="grid-main-right">
+                    <div class="percent-badge">
+                        <img src="images/green arrow up.svg" alt="Up" class="badge-arrow">
+                        <span>9.6%</span>
+                    </div>
+                </div>
+                
+                <!-- Grid Area: comparison -->
+                <div class="comparison-text">than yesterday</div>
+                
+                <!-- Grid Area: footer-left (Expanded Only) -->
+                <div class="grid-footer-left">
+                    <span class="footer-label">Yesterday:</span>
+                    <span class="footer-value">$1,065</span>
+                </div>
+                
+                <!-- Grid Area: footer-right (Expanded Only) -->
+                <div class="grid-footer-right">
+                    <div class="target-header-row">
+                        <span class="target-label">Target Progress</span>
+                        <span class="target-pill" style="background-color: #d8ffd8; color: #1c7d1e;">Excellent</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 101%; background-color: #57c359;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-info-row">
+                        <span class="progress-target">Target: 1,150</span>
+                        <span class="progress-percent">101%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Card -->
+            <div class="card net-profit-card" id="revenueCard">
+                <!-- Grid Area: header-left -->
+                <div class="grid-header-left">
+                    <img src="images/revenue icons.svg" alt="Revenue" class="header-icon">
+                    <span class="header-label">Revenue</span>
+                </div>
+                
+                <!-- Grid Area: header-right -->
+                <a href="#" class="grid-header-right" data-card="revenueCard">view details</a>
+                
+                <!-- Grid Area: main-left -->
+                <div class="grid-main-left">
+                    <span class="main-value">$1,789.50</span>
+                </div>
+                
+                <!-- Grid Area: main-right -->
+                <div class="grid-main-right">
+                    <div class="percent-badge">
+                        <img src="images/green arrow up.svg" alt="Up" class="badge-arrow">
+                        <span>9.5%</span>
+                    </div>
+                </div>
+                
+                <!-- Grid Area: comparison -->
+                <div class="comparison-text">than yesterday</div>
+
+                <!-- Grid Area: footer-left (Expanded Content) -->
+                     <div class="grid-footer-left">
+                    <span class="footer-label">Yesterday:</span>
+                    <span class="footer-value">$1,634.25</span>
+                </div>
+
+                <!-- Grid Area: footer-right (Expanded Content) -->
+                <div class="grid-footer-right">
+                    <div class="target-header-row">
+                        <span class="target-label">Target Progress</span>
+                        <span class="target-pill" style="background-color: #fff9e6; color: #c8a730;">On Track</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 99%; background-color: #f5d54f;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-info-row">
+                        <span class="progress-target">Target: 1,800</span>
+                        <span class="progress-percent">99%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Card -->
+            <div class="card net-profit-card" id="expensesCard">
+                <!-- Grid Area: header-left -->
+                <div class="grid-header-left">
+                    <img src="images/expenses icon.svg" alt="Expenses" class="header-icon">
+                    <span class="header-label">Expenses</span>
+                </div>
+                
+                <!-- Grid Area: header-right -->
+                <a href="#" class="grid-header-right" data-card="expensesCard">view details</a>
+                
+                <!-- Grid Area: main-left -->
+                <div class="grid-main-left">
+                    <span class="main-value">$622.75</span>
+                </div>
+                
+                <!-- Grid Area: main-right -->
+                <div class="grid-main-right">
+                    <div class="percent-badge badge-negative">
+                        <img src="images/down arrow red.svg" alt="Up" class="badge-arrow">
+                        <span>9.4%</span>
+                    </div>
+                </div>
+                
+                <!-- Grid Area: comparison -->
+                <div class="comparison-text">than yesterday</div>
+
+                <!-- Grid Area: footer-left (Expanded Content) -->
+                <div class="grid-footer-left">
+                    <span class="footer-label">Yesterday:</span>
+                    <span class="footer-value">$569.25</span>
+                </div>
+
+                <!-- Grid Area: footer-right (Expanded Content) -->
+                <div class="grid-footer-right">
+                    <div class="target-header-row">
+                        <span class="target-label">Target Progress</span>
+                        <span class="target-pill" style="background-color: #e6f3ff; color: #0066cc;">Good</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 96%; background-color: #3fa1fb;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-info-row">
+                        <span class="progress-target">Budget: 650</span>
+                        <span class="progress-percent">96%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Card -->
+            <div class="card net-profit-card" id="ordersCard">
+                <!-- Grid Area: header-left -->
+                <div class="grid-header-left">
+                    <img src="images/order.svg" alt="Orders" class="header-icon">
+                    <span class="header-label">Orders</span>
+                </div>
+                
+                <!-- Grid Area: header-right -->
+                <a href="#" class="grid-header-right" data-card="ordersCard">view details</a>
+                
+                <!-- Grid Area: main-left -->
+                <div class="grid-main-left">
+                    <span class="main-value">119</span>
+                </div>
+                
+                <!-- Grid Area: main-right -->
+                <div class="grid-main-right">
+                    <div class="percent-badge">
+                        <img src="images/green arrow up.svg" alt="Up" class="badge-arrow">
+                        <span>9.2%</span>
+                    </div>
+                </div>
+                
+                <!-- Grid Area: comparison -->
+                <div class="comparison-text">than yesterday</div>
+
+                <!-- Grid Area: footer-left (Expanded Content) -->
+                <div class="grid-footer-left">
+                    <span class="footer-label">Yesterday:</span>
+                    <span class="footer-value">109</span>
+                </div>
+
+                <!-- Grid Area: footer-right (Expanded Content) -->
+                <div class="grid-footer-right">
+                    <div class="target-header-row">
+                        <span class="target-label">Target Progress</span>
+                        <span class="target-pill" style="background-color: #fff9e6; color: #c8a730;">On Track</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 99%; background-color: #f5d54f;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-info-row">
+                        <span class="progress-target">Target: 120</span>
+                        <span class="progress-percent">99%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="charts-row">
+            <!-- Weekly Profit Trend -->
+            <div class="chart-card chart-wide">
+                <div class="chart-header">
+                    <h2>Weekly Profit Trend</h2>
+                    <div class="toggle-switch">
+                        <label>
+                            <span>Show Revenue vs. Expense Bars</span>
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="chart-content">
+                    <canvas id="weeklyProfitChart"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="legend-line"></div>
+                        <span>Profit</span>
+                    </div>
+                    <div class="legend-item" id="legend-revenue">
+                        <div class="legend-color legend-revenue"></div>
+                        <span>Revenue</span>
+                    </div>
+                    <div class="legend-item" id="legend-expenses">
+                        <div class="legend-color legend-expenses"></div>
+                        <span>Expenses</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method Breakdown -->
+            <div class="chart-card chart-narrow">
+                <h2>Payment Method Breakdown</h2>
+                <div class="donut-chart">
+                    <canvas id="paymentMethodChart"></canvas>
+                    <p class="donut-hint" id="donutCenterText">Click on a section to view statistics</p>
+                </div>
+                <div class="payment-legend">
+                    <div class="legend-row">
+                        <div class="legend-item">
+                            <div class="legend-box legend-credit"></div>
+                            <span>Credit Card</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box legend-debit"></div>
+                            <span>Debit Card</span>
+                        </div>
+                    </div>
+                    <div class="legend-row">
+                        <div class="legend-item">
+                            <div class="legend-box legend-cash"></div>
+                            <span>Cash</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box legend-mobile"></div>
+                            <span>Mobile Payments</span>
+                        </div>
+                    </div>
+                    <div class="legend-row">
+                        <div class="legend-item">
+                            <div class="legend-box legend-gift"></div>
+                            <span>Gift Card</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Low Stock Alerts and Product Summary Row -->
+        <section class="low-stock-row">
+            <!-- Low Stock Alerts -->
+            <div class="chart-card chart-wide low-stock-section ">
+                <div class="section-header">
+                    <h2>Low Stock Alerts</h2>
+                    <div class="action-badge">
+                        <img src="images/actionrequired.svg">
+                        <span>Action Required</span>
+                    </div>
+                </div>
+                <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Action</th>
+                            <th>Current Stock</th>
+                            <th>Reorder Point</th>
+                            <th>Task</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="table_items">
+                                <img src="images/Critical.svg">
+                                <p>Coffee Beans</p>
+                            </td>
+                            <td><span class="action-link critical">Order Today</span></td>
+                            <td>
+                                <div>18 units</div>
+                                <div class="stock-subtitle">Will last 1.5 days</div>
+                            </td>
+                            <td>20 units</td>
+                            <td><span class="task-badge task-completed" style="cursor: pointer;">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td class="table_items">
+                                <img src="images/Critical.svg">
+                                <p>Brown Sugar</p>
+                            </td>
+                            <td><span class="action-link critical">Order Today</span></td>
+                            <td>
+                                <div>12 units</div>
+                                <div class="stock-subtitle">Will last 1.5 days</div>
+                            </td>
+                            <td>15 units</td>
+                            <td><span class="task-badge task-completed" style="cursor: pointer;">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td class="table_items">
+                                <img src="images/low.svg">
+                                <p>Whole Milk</p>
+                            </td>
+                            <td><span class="action-text warning">Order Tomorrow</span></td>
+                            <td>
+                                <div>32 units</div>
+                                <div class="stock-subtitle">Will last 1 day</div>
+                            </td>
+                            <td>30 units</td>
+                            <td><span class="task-badge task-unfulfilled" style="cursor: pointer;">Unfulfilled</span></td>
+                        </tr>
+                        <tr>
+                            <td class="table_items">
+                                <img src="images/low.svg">
+                                <p>Butter</p>
+                            </td>
+                            <td><span class="action-text warning">Order Tomorrow</span></td>
+                            <td>
+                                <div>8 units</div>
+                                <div class="stock-subtitle">Will last 1 day</div>
+                            </td>
+                            <td>10 units</td>
+                            <td><span class="task-badge task-unfulfilled" style="cursor: pointer;">Unfulfilled</span></td>
+                        </tr>
+                        <tr>
+                            <td class="table_items">
+                                <img src="images/Monitor.svg">
+                                <p>Paper Cups</p>
+                            </td>
+                            <td><span class="action-text info">Monitor</span></td>
+                            <td>
+                                <div>485 units</div>
+                                <div class="stock-subtitle">Will last 2.5 days</div>
+                            </td>
+                            <td>500 units</td>
+                            <td><span class="task-badge task-unfulfilled" style="cursor: pointer;">Unfulfilled</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            </div>
+
+            <!-- Product Summary -->
+            <div class="product-summary">
+                <div class="summary-header">
+                    <a href="product-performance.html" class="view-stats">
+                        <img src="images/stats.svg" alt="Chart">
+                        view statistics
+                    </a>
+                </div>
+                
+                <div class="products-section">
+                    <h3>Top Products</h3>
+                    <div class="product-item product-top">
+                        <span>#1 Cold Brew</span>
+                        <span class="product-tag tag-green">Highest Margin</span>
+                    </div>
+                    <div class="product-item product-mid">
+                        <span>#2 Cappuccino</span>
+                        <span class="product-tag tag-green">Balanced</span>
+                    </div>
+                    <div class="product-item product-light">
+                        <span>#3 Latte</span>
+                        <span class="product-tag tag-green">Most Popular</span>
+                    </div>
+                </div>
+                
+                <div class="products-section">
+                    <h3>Products to Review</h3>
+                    <div class="product-item product-warning">
+                        <span>Sandwich</span>
+                        <span class="product-tag tag-orange">Lowest Margin</span>
+                    </div>
+                    <div class="product-item product-warning-light">
+                        <span>Mocha</span>
+                        <span class="product-tag tag-orange">Declining Sales</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <script src="data/weekly-metrics.js"></script>
+    <script>
+        // Toggle Sidebar
+        const sidebarIcon = document.querySelector('.sidebar-icon');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+        
+        sidebarIcon.addEventListener('click', function() {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+
+        // Toggle Notification Popup
+        const notifIcon = document.getElementById('notifIcon');
+        const notificationPopup = document.getElementById('notificationPopup');
+        const closeNotif = document.getElementById('closeNotif');
+        
+        notifIcon.addEventListener('click', function() {
+            notificationPopup.classList.toggle('show');
+            // Close share popup if open
+            const sharePopup = document.getElementById('sharePopup');
+            if (sharePopup.classList.contains('show')) {
+                sharePopup.classList.remove('show');
+            }
+        });
+        
+        closeNotif.addEventListener('click', function() {
+            notificationPopup.classList.remove('show');
+        });
+        
+        // Toggle Share Popup
+        const shareIcon = document.getElementById('shareIcon');
+        const sharePopup = document.getElementById('sharePopup');
+        const closeShare = document.getElementById('closeShare');
+        const copyBtn = document.getElementById('copyBtn');
+        const shareLink = document.getElementById('shareLink');
+        
+        shareIcon.addEventListener('click', function() {
+            sharePopup.classList.toggle('show');
+            // Close notification popup if open
+            if (notificationPopup.classList.contains('show')) {
+                notificationPopup.classList.remove('show');
+            }
+        });
+        
+        closeShare.addEventListener('click', function() {
+            sharePopup.classList.remove('show');
+        });
+        
+        copyBtn.addEventListener('click', function() {
+            shareLink.select();
+            document.execCommand('copy');
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+                copyBtn.textContent = 'Copy';
+            }, 2000);
+        });
+
+        // Toggle KPI Card expansion for all 4 cards
+        const toggleLinks = document.querySelectorAll('.grid-header-right');
+        
+        toggleLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const cardId = this.getAttribute('data-card') || 'netProfitCard';
+                const card = document.getElementById(cardId);
+                
+                if (card) {
+                    card.classList.toggle('expanded');
+                    
+                    if (card.classList.contains('expanded')) {
+                        this.textContent = 'hide details';
+                    } else {
+                        this.textContent = 'view details';
+                    }
+                }
+            });
+        });
+
+        // ===== CHART.JS IMPLEMENTATION =====
+
+        // 1. WEEKLY PROFIT TREND CHART
+        const weeklyChartCtx = document.getElementById('weeklyProfitChart').getContext('2d');
+        const toggleCheckbox = document.querySelector('.toggle-switch input[type="checkbox"]');
+        
+        let weeklyProfitChart = new Chart(weeklyChartCtx, {
+            type: 'bar',
+            data: {
+                labels: weeklyMetrics.days,
+                datasets: [
+                    {
+                        label: 'Revenue',
+                        data: weeklyMetrics.revenue,
+                        backgroundColor: 'rgba(188, 189, 237, 0.5)',
+                        hoverBackgroundColor: 'rgba(120, 122, 200, 0.8)',
+                        borderRadius: 5,
+                        order: 2,
+                        animation: {
+                            delay: (context) => context.dataIndex * 100
+                        }
+                    },
+                    {
+                        label: 'Expenses',
+                        data: weeklyMetrics.expenses,
+                        backgroundColor: 'rgba(255, 209, 168, 0.5)',
+                        hoverBackgroundColor: 'rgba(220, 140, 80, 0.8)',
+                        borderRadius: 5,
+                        order: 3,
+                        animation: {
+                            delay: (context) => context.dataIndex * 100
+                        }
+                    },
+                    {
+                        label: 'Profit',
+                        data: weeklyMetrics.profit,
+                        type: 'line',
+                        borderColor: '#57c359',
+                        backgroundColor: 'rgba(87, 195, 89, 0.1)',
+                        borderWidth: 4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#57c359',
+                        pointBorderColor: '#57c359',
+                        pointBorderWidth: 5,
+                        tension: 0.4,
+                        order: 1,
+                        animation: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: {
+                    duration: 700,  
+                    easing: 'easeInOutCubic',
+                    y: {
+                        from: 1500
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: '#fff',
+                        titleColor: '#282424',
+                        bodyColor: '#282424',
+                        borderColor: '#e6e6e6',
+                        borderWidth: 2,
+                        padding: 16,
+                        bodySpacing: 8,
+                        titleSpacing: 4,
+                        titleMarginBottom: 12,
+                        displayColors: true,
+                        boxWidth: 12,
+                        boxHeight: 12,
+                        boxPadding: 6,
+                        callbacks: {
+                            title: function(context) {
+                                return context[0].label;
+                            },
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += '$' + context.parsed.y.toFixed(2);
+                                return ' ' + label;
+                            },
+                            labelColor: function(context) {
+                                if (context.dataset.label === 'Revenue') {
+                                    return {
+                                        backgroundColor: 'rgba(120, 122, 200, 0.8)',
+                                        borderColor: 'rgba(120, 122, 200, 0.8)'
+                                    };
+                                } else if (context.dataset.label === 'Expenses') {
+                                    return {
+                                        backgroundColor: 'rgba(220, 140, 80, 0.8)',
+                                        borderColor: 'rgba(220, 140, 80, 0.8)'
+                                    };
+                                }
+                                return {
+                                    backgroundColor: context.dataset.borderColor,
+                                    borderColor: context.dataset.borderColor
+                                };
+                            }
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Inter',
+                                size: 14,
+                                weight: '500'
+                            },
+                            color: '#919191'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: 2000,
+                        ticks: {
+                            stepSize: 200,
+                            font: {
+                                family: 'Inter',
+                                size: 14,
+                                weight: '500'
+                            },
+                            color: '#919191',
+                            callback: function(value) {
+                                return value;
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(230, 230, 230, 0.5)',
+                            drawBorder: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Toggle Revenue/Expense Bars and Legends
+        const revenueLegend = document.getElementById('legend-revenue');
+        const expensesLegend = document.getElementById('legend-expenses');
+
+        function updateChartVisibility() {
+            const showBars = toggleCheckbox.checked;
+            weeklyProfitChart.data.datasets[0].hidden = !showBars; // Revenue
+            weeklyProfitChart.data.datasets[1].hidden = !showBars; // Expenses
+            weeklyProfitChart.update('show');
+            
+            // Toggle legend visibility
+            if (showBars) {
+                revenueLegend.classList.remove('hidden');
+                expensesLegend.classList.remove('hidden');
+            } else {
+                revenueLegend.classList.add('hidden');
+                expensesLegend.classList.add('hidden');
+            }
+        }
+
+        // Initial state - toggle is checked by default, so bars are visible
+        updateChartVisibility();
+
+        toggleCheckbox.addEventListener('change', updateChartVisibility);
+
+        // Task badge toggle functionality
+        document.querySelectorAll('.task-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                if (this.classList.contains('task-completed')) {
+                    this.classList.remove('task-completed');
+                    this.classList.add('task-unfulfilled');
+                    this.textContent = 'Unfulfilled';
+                } else {
+                    this.classList.remove('task-unfulfilled');
+                    this.classList.add('task-completed');
+                    this.textContent = 'Completed';
+                }
+            });
+        });
+
+        // 2. PAYMENT METHOD BREAKDOWN CHART
+        const donutChartCtx = document.getElementById('paymentMethodChart').getContext('2d');
+        const centerTextElement = document.getElementById('donutCenterText');
+        
+        let paymentMethodChart = new Chart(donutChartCtx, {
+            type: 'doughnut',
+            data: {
+                labels: paymentMethods.labels,
+                datasets: [{
+                    data: paymentMethods.percentages,
+                    backgroundColor: paymentMethods.colors,
+                    borderWidth: 0,
+                    hoverBorderWidth: 2
+                    
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: false
+                    }
+                },
+
+                // Custom Interaction Handlers
+
+                onClick: function(event, activeElements) {
+                    if (activeElements.length > 0) {
+                        const index = activeElements[0].index;
+                        const label = paymentMethods.labels[index];
+                        const percentage = paymentMethods.percentages[index];
+                        const amount = paymentMethods.amounts[index];
+                        
+                        centerTextElement.innerHTML = `
+                            <strong style="display: block; font-size: 16px; color: #282424; margin-bottom: 4px;">${label}</strong>
+                            <strong style="display: block; font-size: 40px; color: #282424; margin-bottom: 4px;">${percentage}%</strong>
+                            <span style="display: block; font-size: 14px; color: #919191;">$${amount.toFixed(1)}</span>
+                        `;
+                    }
+
+
+                },
+                onHover: function(event, activeElements) {
+                    event.native.target.style.cursor = activeElements.length > 0 ? 'pointer' : 'default';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
